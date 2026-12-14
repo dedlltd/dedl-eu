@@ -51,8 +51,9 @@
   </section>
 
   <section id="careers" aria-labelledby="h-careers">
-    <h2 id="h-careers">Careers</h2>
-    <div class="jobs">
+    <div class="careers-head"><h2 id="h-careers">Careers</h2>
+      <div class="jobs-nav"><button type="button" id="jobs-prev" aria-label="Previous vacancy">←</button><button type="button" id="jobs-next" aria-label="Next vacancy">→</button></div></div>
+    <div class="jobs" id="jobs" tabindex="0" aria-label="Open vacancies">
       <article class="job">
         <p class="kind">AFFCT · Full time</p>
         <h3>Sales Manager</h3>
@@ -66,6 +67,13 @@
         <p>Find and bring in clients for DEDL Events, both companies and private clients. You handle incoming requests, meet clients, and sell immersive private and corporate events.</p>
         <ul><li>Experience in sales, ideally in events, hospitality or luxury services</li><li>Fluent Russian and good English</li><li>Based in Cyprus</li></ul>
         <p class="apply">Send your CV to <a href="mailto:info@dedl.eu?subject=Sales%20Manager%20DEDL%20Events">info@dedl.eu</a> with the subject “Sales Manager DEDL Events”.</p>
+      </article>
+      <article class="job">
+        <p class="kind">DEDL Events · Project-based · Remote, Cyprus preferred</p>
+        <h3>Project Manager</h3>
+        <p>Keep our event projects on track. You turn calls into clear tasks in ClickUp and follow each one until it is done. You keep the client updated on the project status, watch deadlines and key dates, and keep files in order in Google Drive and ClickUp. You work with AI tools every day.</p>
+        <ul><li>Experience coordinating teams or projects</li><li>Fluent Russian, English B1–B2</li><li>Confident with ClickUp and Google Sheets</li></ul>
+        <p class="apply">Send your CV to <a href="mailto:info@dedl.eu?subject=Project%20Manager%20DEDL%20Events">info@dedl.eu</a> with the subject “Project Manager DEDL Events”.</p>
       </article>
     </div>
   </section>
@@ -108,6 +116,14 @@
   try{ seen=localStorage.getItem(k)==='1'; }catch(e){}
   if(!seen) n.hidden=false;
   document.getElementById('notice-ok').addEventListener('click',function(){ n.hidden=true; try{ localStorage.setItem(k,'1'); }catch(e){} });
+})();
+</script>
+<script>
+(function(){
+  var j=document.getElementById('jobs'); if(!j) return;
+  function step(d){ var c=j.querySelector('.job'); var w=c?c.getBoundingClientRect().width+20:j.clientWidth; j.scrollBy({left:d*w,behavior:'smooth'}); }
+  document.getElementById('jobs-prev').addEventListener('click',function(){step(-1)});
+  document.getElementById('jobs-next').addEventListener('click',function(){step(1)});
 })();
 </script>
 </body></html>

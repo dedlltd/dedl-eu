@@ -82,7 +82,14 @@ footer a{color:var(--muted)}
 
 .logo{display:flex;align-items:center}
 .events .logo img{height:44px}
-.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.jobs{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/2);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:6px}
+.jobs .job{scroll-snap-align:start}
+@media (max-width:700px){.jobs{grid-auto-columns:88%}}
+.careers-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.careers-head h2{margin-bottom:28px}
+.jobs-nav{display:flex;gap:8px}
+.jobs-nav button{width:40px;height:40px;border:1px solid var(--line);background:var(--ink);color:var(--text);font:700 16px/1 var(--body);cursor:pointer}
+.jobs-nav button:hover,.jobs-nav button:focus-visible{border-color:var(--text)}
 .job{border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .job h3{font:900 24px/1.15 var(--display);margin:0}
 .job p{margin:0}
