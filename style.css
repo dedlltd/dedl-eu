@@ -102,3 +102,4 @@ footer a{color:var(--muted)}
 .notice button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 .notice[hidden]{display:none}
+.job .kind{line-height:1.45;min-height:2.9em}
